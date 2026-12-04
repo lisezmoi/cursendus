@@ -1,0 +1,21 @@
+<?php
+const STYLES = [
+  'page' => 'margin:0;background:#000; ',
+  'text' => 'color:#ccc;font:18px Georgia,serif; ',
+  'small' => 'color:#666;font:14px Georgia,serif',
+  'label' => 'color:#999;font:12px Georgia,serif;text-align:center',
+  'title' => 'color:#999;font:20px Georgia,serif;letter-spacing:1px;',
+  'heading' => 'color:#C2C2C2;font:16px Georgia; text-align:center; padding-bottom:5px; serif;letter-spacing:3px; text-transform:uppercase; border-bottom:1px solid;',
+  'note' => 'color:#ACAC63; background: #111; padding: 5px 10px; border-radius: 5px; display: inline-block;',
+  'alert' => 'color:#E8A33C; background: #111; padding: 5px 10px; border-radius: 5px; display: inline-block;',
+  'link' => 'color:#ACAC63',
+  'box' => 'background:#333;border:5px double #000;padding:10px;text-align:left',
+  'card' => 'background:#333;border:5px double #000;padding:6px;text-align:center;',
+  'cardEnemy' => 'background:#282828;border:5px double #000;padding:6px;text-align:center;',
+  'list' => 'margin:6px 0;padding-left:20px;',
+  'li' => 'margin-top:6px',
+  'spellstable' => 'width:100%;',
+  'playersnames' => 'line-height:2;',
+  'separator' => 'margin:30px 0;',
+  'footer' => 'line-height:1.5; margin-bottom: 20px;',
+];
