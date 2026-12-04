@@ -1,7 +1,0 @@
-	<h1 style="color:#fff">Game #<%= game.id %></h1>
-	<% if (mode === 'http') { %>
-	<%-: ['debug', {'game': game}] | include %>
-	<% } %>
-	<script>
-		document.querySelector('#debug h1').click()
-	</script>

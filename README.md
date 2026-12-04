@@ -2,35 +2,26 @@
 
 Sorcerer battle game through email.
 
-<p align="center"><img width="690" height="1226" alt="Screenshot of the game" src="http://cursend.us/img/screenshot-1.gif"></p>
+<p align="center"><img width="690" height="1226" alt="Screenshot of the game" src="screenshot.jpg"></p>
+
+Website : [cursend.us](https://cursend.us/)
 
 ## User manual
 
-See [doc/manual](https://github.com/bpierre/cursendus/blob/master/doc/manual).
+Soon…
 
-## Installation
+## History
 
-```
-$ git clone git@github.com:lisezmoi/cursendus.git
-$ cd cursendus
-$ npm install
-```
+- Initiated in 2012 by Pierre Bertet and Raphaël Bastide
+- Reanimated from a frozen state in 2026, with updated and lighter game principles
 
-## Configuration
+## Use of LLM
 
-Create a file named `.env` in the root directory, and fill it with these values:
+This project has been updated with the help of an LLM, however its core remains human-base.
 
-```
-# The public URL should point to the `public/` directory,
-# and should include a final slash.
-PUBLIC_URL=http://cursendus-server/
-```
-
-## Start
-
-```
-$ npm start
-```
+- All the assets has been created by hand
+- All the game mechanics has been invented by the human creators
+- The LLM helped updating the server-side mail managment, and the rederer
 
 ## Copying
 
