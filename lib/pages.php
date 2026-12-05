@@ -1,16 +1,13 @@
 <?php
-function pageStart(): void
-{
+function pageStart(): void {
   echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Cursendus</title><body bgcolor="#000" text="#ccc" link="#ACAC63" vlink="#ACAC63" style="font-family:serif;text-align:center">';
 }
 
-function checkAdmin(array $config): bool
-{
+function checkAdmin(array $config): bool {
   return !empty($config['adm']) && password_verify($_POST['adm'] ?? '', $config['adm']);
 }
 
-function homePage(string $message = ''): void
-{
+function homePage(string $message = ''): void {
   $config = readConfig();
   pageStart();
   echo '<img src="public/logo.gif" alt="Cursendus">';
@@ -20,12 +17,10 @@ function homePage(string $message = ''): void
   }
   echo '<p>' . escape($message) . '<p>Sorcerer duels, played by email.<form method="post"><input type="hidden" name="new" value="1">'
     . '<input type="email" name="e1" placeholder="Amthyst email" required> <input type="email" name="e2" placeholder="Dr. Black email" required> '
-    . '<input type="password" name="adm" placeholder="admin password" required> <button>New game</button></form>'
-    . '<p>Replies are read by a scheduled task every minute: <code>php ' . escape(__DIR__ . '/../index.php') . '</code><p><a href="?setup">Email setup</a>';
+    . '<input type="password" name="adm" placeholder="admin password" required> <button>New game</button></form>';
 }
 
-function gamePage(string $id, string $token): void
-{
+function gamePage(string $id, string $token): void {
   $game = loadGame($id);
   foreach ($game['players'] ?? [] as $index => $player) {
     if (hash_equals($player['token'], $token)) {
@@ -37,8 +32,7 @@ function gamePage(string $id, string $token): void
   echo 'Game not found.';
 }
 
-function newGamePage(): void
-{
+function newGamePage(): void {
   $config = readConfig();
   if (!checkAdmin($config)) {
     homePage('Wrong admin password.');
@@ -54,8 +48,7 @@ function newGamePage(): void
     . '<p><a href="index.php">Back</a>';
 }
 
-function setupPage(): void
-{
+function setupPage(): void {
   $config = readConfig();
   $message = '';
   if ($_POST) {

@@ -1,12 +1,10 @@
 <?php
-function headerValue(string $raw, string $name): string
-{
+function headerValue(string $raw, string $name): string {
   $headers = preg_replace('/\r?\n[ \t]+/', ' ', preg_split('/\r?\n\r?\n/', $raw, 2)[0]);
   return preg_match('/^' . $name . ':\s*(.*)$/im', $headers, $m) ? trim($m[1]) : '';
 }
 
-function parseMime(string $raw, array &$parts): void
-{
+function parseMime(string $raw, array &$parts): void {
   $type = headerValue($raw, 'Content-Type');
   $body = preg_split('/\r?\n\r?\n/', $raw, 2)[1] ?? '';
   if (preg_match('/boundary="?([^";\s]+)/i', $type, $m)) {
@@ -38,8 +36,7 @@ function parseMime(string $raw, array &$parts): void
   }
 }
 
-function htmlToText(string $html): string
-{
+function htmlToText(string $html): string {
   $html = preg_replace(
     ['/<blockquote.*?<\/blockquote>/is', '/<div[^>]*gmail_quote.*$/is', '/<div id="?(appendonsend|divRplyFwdMsg)".*$/is', '/<(strong|b)\b[^>]*>(.*?)<\/\1>/is', '/<(br|\/p|\/div|\/tr)[^>]*>/i'],
     ['', '', '', '**$2**', "\n"],
@@ -48,8 +45,7 @@ function htmlToText(string $html): string
   return html_entity_decode(strip_tags($html), ENT_QUOTES, 'UTF-8');
 }
 
-function decodedSubject(string $raw): string
-{
+function decodedSubject(string $raw): string {
   return mb_decode_mimeheader(headerValue($raw, 'Subject'));
 }
 
@@ -77,8 +73,7 @@ function findPlayerForMail(string $raw, string $fullText): ?array
   return null;
 }
 
-function handleIncomingMail(string $raw): void
-{
+function handleIncomingMail(string $raw): void {
   $config = readConfig();
   $from = headerValue($raw, 'From');
   logLine('mail from ' . $from . ', subject: ' . decodedSubject($raw));

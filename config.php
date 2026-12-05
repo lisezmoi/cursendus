@@ -51,7 +51,7 @@ const INVENTORY_ICONS = [
 const SPELLS = [
   'fire' => ['name' => 'Fireball', 'pattern' => 'ddld', 'effect' => 'damage', 'power' => 30, 'image' => 'spells/fireball.gif'],
   'ice' => ['name' => 'Iceball', 'pattern' => 'luur', 'effect' => 'damage', 'power' => 25, 'freeze' => true, 'image' => 'spells/iceball.gif'],
-  'bat' => ['name' => 'Slimy Bat', 'pattern' => 'urdl', 'effect' => 'bat', 'image' => 'egg-0.gif'],
+  'bat' => ['name' => 'Slimy Bat', 'pattern' => 'urdl', 'effect' => 'bat', 'image' => 'bat.gif'],
   'elixir' => ['name' => 'Elixir', 'pattern' => 'urur', 'effect' => 'heal', 'power' => 10, 'image' => 'spells/elixir.gif'],
 ];
 const AIMED_ACTIONS = ['shock', 'obstacle'];

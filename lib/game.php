@@ -4,39 +4,32 @@ function distance(int $x1, int $y1, int $x2, int $y2): int
   return abs($x1 - $x2) + abs($y1 - $y2);
 }
 
-function squareName(int $x, int $y): string
-{
+function squareName(int $x, int $y): string {
   return chr(65 + $x) . ($y + 1);
 }
 
-function onBoard(int $x, int $y): bool
-{
+function onBoard(int $x, int $y): bool {
   return $x >= 0 && $x < BOARD_WIDTH && $y >= SKY_ROWS && $y < BOARD_HEIGHT;
 }
 
-function onEdge(int $x, int $y): bool
-{
+function onEdge(int $x, int $y): bool {
   return $x === 0 || $x === BOARD_WIDTH - 1 || $y === SKY_ROWS || $y === BOARD_HEIGHT - 1;
 }
 
-function itemName(string $item): string
-{
+function itemName(string $item): string {
   return SPELLS[$item]['name'] ?? ucfirst($item);
 }
 
-function addLog(array &$game, string $text): void
-{
+function addLog(array &$game, string $text): void {
   $game['log'][] = $game['turn'] . '. ' . $text;
   $game['log'] = array_slice($game['log'], -12);
 }
 
-function addHit(array &$sorcerer, string ...$kinds): void
-{
+function addHit(array &$sorcerer, string ...$kinds): void {
   $sorcerer['hit'] = array_values(array_unique(array_merge($sorcerer['hit'], $kinds)));
 }
 
-function pronounceableId(): string
-{
+function pronounceableId(): string {
   do {
     $id = '';
     for ($syllable = 0; $syllable < 3; $syllable++) {
@@ -46,8 +39,7 @@ function pronounceableId(): string
   return $id;
 }
 
-function buildTerrain(): array
-{
+function buildTerrain(): array {
   $terrain = [];
   $skyCells = [];
   for ($y = 0; $y < BOARD_HEIGHT; $y++) {
@@ -67,8 +59,7 @@ function buildTerrain(): array
   return $terrain;
 }
 
-function randomStartPositions(): array
-{
+function randomStartPositions(): array {
   do {
     $first = [random_int(0, BOARD_WIDTH - 1), random_int(SKY_ROWS + 1, BOARD_HEIGHT - 1)];
     $second = [random_int(0, BOARD_WIDTH - 1), random_int(SKY_ROWS + 1, BOARD_HEIGHT - 1)];
@@ -76,16 +67,14 @@ function randomStartPositions(): array
   return [$first, $second];
 }
 
-function facingTowards(int $x, int $enemyX, int $index): string
-{
+function facingTowards(int $x, int $enemyX, int $index): string {
   if ($enemyX === $x) {
     return $index === 0 ? 'r' : 'l';
   }
   return $enemyX < $x ? 'l' : 'r';
 }
 
-function createGame(string $firstEmail, string $secondEmail): array
-{
+function createGame(string $firstEmail, string $secondEmail): array {
   $positions = randomStartPositions();
   $game = [
     'id' => pronounceableId(),
@@ -134,8 +123,7 @@ function eggStage(array $game, array $egg): int
   return min(count(EGG_IMAGES) - 1, $game['turn'] - $egg['born']);
 }
 
-function growFlowers(array &$game): void
-{
+function growFlowers(array &$game): void {
   if (count($game['flowers']) >= FLOWER_MAX || random_int(1, 100) > FLOWER_SPAWN_CHANCE) {
     return;
   }
@@ -157,8 +145,7 @@ function growFlowers(array &$game): void
   }
 }
 
-function obstacleAt(array $game, int $x, int $y): bool
-{
+function obstacleAt(array $game, int $x, int $y): bool {
   foreach ($game['obstacles'] as [$obstacleX, $obstacleY]) {
     if ($obstacleX === $x && $obstacleY === $y) {
       return true;
@@ -167,8 +154,7 @@ function obstacleAt(array $game, int $x, int $y): bool
   return false;
 }
 
-function plantObstacle(array &$game, int $x, int $y): void
-{
+function plantObstacle(array &$game, int $x, int $y): void {
   foreach ($game['flowers'] as $key => $flower) {
     if ($flower['x'] === $x && $flower['y'] === $y) {
       unset($game['flowers'][$key]);
@@ -182,8 +168,7 @@ function plantObstacle(array &$game, int $x, int $y): void
   $game['obstacles'] = array_slice($game['obstacles'], -OBSTACLE_MAX);
 }
 
-function addToInventory(array &$game, array &$me, string $item, string $source): void
-{
+function addToInventory(array &$game, array &$me, string $item, string $source): void {
   if ($me['inventory'][$item] >= ITEM_MAX[$item]) {
     addLog($game, $me['name'] . ' ' . $source . ' but the inventory is full of ' . itemName($item));
     return;
@@ -192,8 +177,7 @@ function addToInventory(array &$game, array &$me, string $item, string $source):
   addLog($game, $me['name'] . ' ' . $source . ': ' . itemName($item) . ' +1');
 }
 
-function applyCellEffects(array &$game, array &$me, array $enemy): void
-{
+function applyCellEffects(array &$game, array &$me, array $enemy): void {
   foreach ($enemy['trace'] as [$x, $y]) {
     if ($x === $me['x'] && $y === $me['y']) {
       $me['hp'] -= TRACE_DAMAGE;
@@ -222,16 +206,14 @@ function applyCellEffects(array &$game, array &$me, array $enemy): void
   chargeObstacleOnEdge($game, $me);
 }
 
-function chargeObstacleOnEdge(array &$game, array &$me): void
-{
+function chargeObstacleOnEdge(array &$game, array &$me): void {
   if (onEdge($me['x'], $me['y']) && $me['edgeCooldown'] === 0 && $me['inventory']['obstacle'] < ITEM_MAX['obstacle']) {
     addToInventory($game, $me, 'obstacle', 'is on the edge of the world');
     $me['edgeCooldown'] = EDGE_COOLDOWN;
   }
 }
 
-function moveSorcerer(array &$game, array &$me, array &$enemy, string $direction): string
-{
+function moveSorcerer(array &$game, array &$me, array &$enemy, string $direction): string {
   [$dx, $dy] = DIRECTIONS[$direction];
   $x = $me['x'] + $dx;
   $y = $me['y'] + $dy;
@@ -260,8 +242,7 @@ function moveSorcerer(array &$game, array &$me, array &$enemy, string $direction
   return 'moved';
 }
 
-function learnSpellFromPattern(array &$game, array &$me): void
-{
+function learnSpellFromPattern(array &$game, array &$me): void {
   foreach (SPELLS as $key => $spell) {
     $length = strlen($spell['pattern']);
     if (substr($me['memory'], -$length) !== $spell['pattern']) {
@@ -274,8 +255,7 @@ function learnSpellFromPattern(array &$game, array &$me): void
   }
 }
 
-function layEgg(array &$game, int $owner, array $me, array $enemy): void
-{
+function layEgg(array &$game, int $owner, array $me, array $enemy): void {
   $best = [$me['x'], $me['y']];
   $bestGap = PHP_INT_MAX;
   foreach ([-1, 0, 1] as $dx) {
@@ -295,8 +275,7 @@ function layEgg(array &$game, int $owner, array $me, array $enemy): void
   addLog($game, $me['name'] . ' lays a Slimy Bat egg on ' . squareName($best[0], $best[1]));
 }
 
-function castSpell(array &$game, int $index, string $key, array &$me, array &$enemy): void
-{
+function castSpell(array &$game, int $index, string $key, array &$me, array &$enemy): void {
   $spell = SPELLS[$key];
   if ($spell['effect'] === 'heal') {
     $me['hp'] = min(MAX_HP, $me['hp'] + $spell['power']);
@@ -311,8 +290,7 @@ function castSpell(array &$game, int $index, string $key, array &$me, array &$en
   }
 }
 
-function useAction(array &$game, int $index, string $action, ?array $target, array &$me, array &$enemy): void
-{
+function useAction(array &$game, int $index, string $action, ?array $target, array &$me, array &$enemy): void {
   if ($action !== 'shock') {
     if ($me['inventory'][$action] < 1) {
       addLog($game, $me['name'] . ' has no ' . itemName($action) . ' in the inventory');
@@ -327,8 +305,7 @@ function useAction(array &$game, int $index, string $action, ?array $target, arr
   castSpell($game, $index, $action, $me, $enemy);
 }
 
-function burnSquare(array &$game, int $x, int $y): void
-{
+function burnSquare(array &$game, int $x, int $y): void {
   $game['terrainDamage'] = [[$x, $y]];
   $burntObstacles = count($game['obstacles']);
   $game['obstacles'] = array_values(array_filter($game['obstacles'], fn($obstacle) => $obstacle !== [$x, $y]));
@@ -339,8 +316,7 @@ function burnSquare(array &$game, int $x, int $y): void
   }
 }
 
-function resolvePending(array &$game, array &$attacker, array &$defender): void
-{
+function resolvePending(array &$game, array &$attacker, array &$defender): void {
   $pending = $attacker['pending'];
   if ($pending === null) {
     return;
@@ -379,8 +355,7 @@ function resolvePending(array &$game, array &$attacker, array &$defender): void
   addLog($game, $attacker['name'] . ' Magic Shock on ' . $square . ' ' . ($gap === 0 ? 'hits' : 'land impact') . ' ' . $defender['name'] . ': -' . $damage);
 }
 
-function moveBats(array &$game): void
-{
+function moveBats(array &$game): void {
   foreach ($game['bats'] as $key => $bat) {
     $enemy = &$game['players'][1 - $bat['owner']];
     for ($step = 0; $step < BAT_STEPS; $step++) {
@@ -406,8 +381,7 @@ function moveBats(array &$game): void
   $game['bats'] = array_values($game['bats']);
 }
 
-function hatchEggs(array &$game): void
-{
+function hatchEggs(array &$game): void {
   foreach ($game['eggs'] as $key => $egg) {
     if ($game['turn'] - $egg['born'] >= count(EGG_IMAGES)) {
       $game['bats'][] = ['x' => $egg['x'], 'y' => $egg['y'], 'owner' => $egg['owner']];
@@ -426,8 +400,7 @@ function findWinner(array $game, int $moverIndex): ?int
   return $game['players'][$moverIndex]['hp'] <= 0 ? 1 - $moverIndex : null;
 }
 
-function playTurn(array &$game, int $index, string $moves, ?string $action, ?array $target): void
-{
+function playTurn(array &$game, int $index, string $moves, ?string $action, ?array $target): void {
   $me = &$game['players'][$index];
   $enemy = &$game['players'][1 - $index];
 

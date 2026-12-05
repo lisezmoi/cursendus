@@ -1,6 +1,5 @@
 <?php
-function parseTarget(string $token): ?array
-{
+function parseTarget(string $token): ?array {
   $letters = substr('abcdefghijklmnopqrstuvwxyz', 0, BOARD_WIDTH);
   $column = $row = null;
   if (preg_match('/^([' . $letters . '])(\d{1,2})$/', $token, $m)) {
@@ -14,8 +13,7 @@ function parseTarget(string $token): ?array
   return [ord($column) - 97, $row - 1];
 }
 
-function parseOrders(string $text): ?array
-{
+function parseOrders(string $text): ?array {
   $moves = '';
   $actions = [];
   $target = null;
@@ -67,8 +65,7 @@ function ordersProblem(array $orders): ?string
   return null;
 }
 
-function findOrders(string $text): ?array
-{
+function findOrders(string $text): ?array {
   $text = preg_replace('/^\s*>.*$/m', '', $text);
   preg_match_all('/\[([^\]]{0,60})\]|\*\*([^*]{1,60})\*\*/u', $text, $groups, PREG_SET_ORDER);
   foreach ($groups as $group) {
@@ -81,8 +78,7 @@ function findOrders(string $text): ?array
   return null;
 }
 
-function parseReply(string $text): ?array
-{
+function parseReply(string $text): ?array {
   $quoteStart = '/^\s*(On .{0,200}?wrote:|Le .{0,200}?a [ée]crit ?:|-{2,}\s*(Original|Message)|From:|De ?:)/imsu';
   $top = preg_split($quoteStart, $text)[0];
   return findOrders($top) ?? findOrders($text);

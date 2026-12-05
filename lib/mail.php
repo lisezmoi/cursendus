@@ -1,6 +1,5 @@
 <?php
-function smtpSend(array $config, string $to, string $subject, string $headers, string $body): bool
-{
+function smtpSend(array $config, string $to, string $subject, string $headers, string $body): bool {
   $socket = @fsockopen(($config['sec'] === 'ssl' ? 'ssl://' : '') . $config['host'], (int) $config['port'], $errorCode, $errorText, 10);
   if (!$socket) {
     logLine('smtp: cannot connect to ' . $config['host'] . ' ' . $errorText);
@@ -45,8 +44,7 @@ function smtpSend(array $config, string $to, string $subject, string $headers, s
   return true;
 }
 
-function sendMail(string $to, string $subject, string $html, string $threadId = ''): bool
-{
+function sendMail(string $to, string $subject, string $html, string $threadId = ''): bool {
   $config = readConfig();
   if (empty($config['from'])) {
     return false;
@@ -72,7 +70,6 @@ function sendMail(string $to, string $subject, string $html, string $threadId = 
   return smtpSend($config, $to, $subject, $headers, $body);
 }
 
-function sendGameMail(array $game, int $index, string $note = ''): bool
-{
+function sendGameMail(array $game, int $index, string $note = ''): bool {
   return sendMail($game['players'][$index]['email'], 'Cursendus ⌘ ' . ucfirst($game['id']), mailHtml($game, $index, $note), $game['id']);
 }
