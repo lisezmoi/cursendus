@@ -62,7 +62,7 @@ function playerCardHtml(array $game, int $index, int $viewer): string {
     $status[] = 'slimy: -'.BAT_BITE_STEP_DAMAGE.' HP per step next turn';
   }
   if ($isViewer && $player['memory'] !== '') {
-    $status[] = 'spell memory: '.strtr($player['memory'], ARROWS);
+    $status[] = 'spell memory: '.memory($player['memory']);
   }
   return '<td align="center" valign="top"'.css($isViewer ? 'card' : 'cardEnemy').'>'
   .image('hat-'.($index + 1).'-large.gif', 53, 47)
@@ -70,7 +70,17 @@ function playerCardHtml(array $game, int $index, int $viewer): string {
   .gaugeHtml($hp)
   .'<span'.css('text').'>'.$hp.' HP</span>'
   .'<table border="0" cellspacing="0" cellpadding="0" align="center"><tr>'.($inventory ?: '<td'.css('small').'>inventory empty</td>').'</tr></table>'
-  .'<span'.css('small', 'color:#999').'>'.escape(implode(' <br> ', $status)).'</span></td>';
+  .'<span'.css('small', 'color:#999').'>'.implode('<br>', $status).'</span></td>';
+}
+
+function memory(string $moves){
+  $moveString = "";
+  $length = strlen($moves);
+  foreach (str_split($moves) as $i => $char) {
+    $opacity = ($i + 2) / $length;
+    $moveString .= '<span style="opacity:'.$opacity .';">'.strtr($char, ARROWS).'</span>';
+  }
+  return $moveString;
 }
 
 function orderExample(string $orders, bool $brackets=true): string {
@@ -91,22 +101,24 @@ function describeSpell(array $spell): string {
   return $spell['power'].' damage to the enemy'.(($spell['freeze'] ?? false) ? ', who is frozen' : '');
 }
 
-function spellSource(string $key, array $spell, bool $short=false): string {
-  if ($short) {
-    $words = implode(', ', array_map(
-      fn($word) => '<span '.css('i').'>' . htmlspecialchars((string) $word, ENT_QUOTES, 'UTF-8').'</span>',
-      array_keys(array_filter(ACTION_WORDS, fn($word) => $word === $key))
-    ));
-    $from = in_array($key, FLOWER_ELEMENTS, true) ? 'flower or' : '';
-    return $words.'<br>  '.$from.' '.strtr($spell['pattern'], ARROWS);
-  }else{
-    $words = implode(' or ', array_map(
-      fn($word) => '<span '.css('i').'>' . htmlspecialchars((string) $word, ENT_QUOTES, 'UTF-8').'</span>',
-      array_keys(array_filter(ACTION_WORDS, fn($word) => $word === $key))
-    ));
-    $from = in_array($key, FLOWER_ELEMENTS, true) ? 'a '.$key.' flower or the pattern' : 'the pattern';
-    return 'word: '.$words.' · from '.$from.' '.strtr($spell['pattern'], ARROWS);
+function spellWords(string $key, bool $firstWordOnly): array {
+  $words = array_keys(array_filter(ACTION_WORDS, fn($word) => $word === $key));
+  if ($firstWordOnly) {
+    $words = array_slice($words, 0, 1);
   }
+  return array_map(fn($word) => '<span '.css('i').'>'.escape($word).'</span>', $words);
+}
+
+function spellSource(string $key, array $spell, bool $short = false, bool $firstWordOnly = false): string {
+  $words = spellWords($key, $firstWordOnly);
+  $pattern = strtr($spell['pattern'], ARROWS);
+  $hasFlower = in_array($key, FLOWER_ELEMENTS, true);
+  if ($short) {
+    $origin = $hasFlower ? 'flower or ' : '';
+    return implode(', ', $words).'<br>'.$origin.$pattern;
+  }
+  $origin = $hasFlower ? 'a '.$key.' flower or the pattern' : 'the pattern';
+  return 'word: '.implode(' or ', $words).' · from '.$origin.' '.$pattern;
 }
 
 function ruleList(array $items): string {
@@ -236,7 +248,7 @@ function mailHtml(array $game, int $viewer, string $note = ''): string {
     $html .= '<p '.css('remindertitle').'>MEMO</p><table'.css('box', 'width:100%;').'><tbody><tr>';
     foreach (SPELLS as $key => $spell) {
       $html .= '<td '.css("remindercol").'>';
-      $html .= image($spell['image'], 40, 30).'<span'.css('small', 'color:#ccc; line-height:1.5;').'>'.spellSource($key, $spell, true).'</span>';
+      $html .= image($spell['image'], 40, 30).'<span'.css('small', 'color:#ccc; line-height:1.5;').'>'.spellSource($key, $spell, true, true).'</span>';
       $html .= '</td>';
     }
     $html .= '</tr></tbody></table><br>';
