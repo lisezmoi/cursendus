@@ -227,7 +227,7 @@ function mailHtml(array $game, int $viewer, string $note = ''): string {
     $won = $game['winner'] === $viewer;
     $html .= '<p>'.image($slug.($won ? '-victory' : '-defeat').'.gif', 600, 196, $won ? 'You win!' : 'You lose.').'</p>';
   } elseif ($game['turn'] === 1) {
-    $html .= '<p>'.image('startcreen-'.$slug.'.png', 600, 500, $player['name']).'</p><p>You are invited to a sorcerer duel. You are '.escape($player['name']).' and you face '.escape($enemy['name']).'.</p>';
+    $html .= '<p>'.image('startcreen-'.$slug.'.png', 600, 500, $player['name']).'</p><p>You are invited to a sorcerer duel. <br> You are '.escape($player['name']).' and you face '.escape($enemy['name']).' ('.$game['players'][0]['email'].').</p>';
   }
   $status = $game['winner'] !== null ? 'game over' : ($yourTurn ? 'your move' : 'waiting for '.escape($enemy['name']));
   $html .= '<p id="top"'.css('title').'>Turn '.$game['turn'].' ‧ '.$status.'</p>'.incomingHtml($game, $viewer);
@@ -248,7 +248,7 @@ function mailHtml(array $game, int $viewer, string $note = ''): string {
     $html .= '<p '.css('remindertitle').'>MEMO</p><table'.css('box', 'width:100%;').'><tbody><tr>';
     foreach (SPELLS as $key => $spell) {
       $html .= '<td '.css("remindercol").'>';
-      $html .= image($spell['image'], 40, 30).'<span'.css('small', 'color:#ccc; line-height:1.5;').'>'.spellSource($key, $spell, true, true).'</span>';
+      $html .= image($spell['image'], 40, 30,'','margin-bottom:5px;').'<span'.css('small', 'color:#ccc; line-height:1.5;').'>'.spellSource($key, $spell, true, true).'</span>';
       $html .= '</td>';
     }
     $html .= '</tr></tbody></table><br>';

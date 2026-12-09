@@ -1,10 +1,9 @@
 # Cursendus
 
-Sorcerer battle game through email.
+Sorcerer battle game through email.  
+Website : [cursend.us](https://cursend.us/)
 
 <p align="center"><img width="690" height="1226" alt="Screenshot of the game" src="screenshot.jpg"></p>
-
-Website : [cursend.us](https://cursend.us/)
 
 ## User manual
 

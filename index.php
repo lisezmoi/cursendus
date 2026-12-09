@@ -9,6 +9,7 @@ if (PHP_SAPI === 'cli') {
   echo $count === false ? "failed, see data/log.php\n" : "$count unread mail(s) processed\n";
 } elseif (isset($_GET['poll'])) {
   echo pollInbox() === false ? 'imap failed' : 'Turn processed ✔';
+  echo '<br>'.pollinbox().' emails processed.';
 } elseif (isset($_GET['g'])) {
   gamePage((string) $_GET['g'], (string) ($_GET['t'] ?? ''));
 } elseif (isset($_GET['setup'])) {
