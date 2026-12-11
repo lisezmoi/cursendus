@@ -1,6 +1,7 @@
 <?php
 const STYLES = [
   'page' => 'margin:0;background:#000; ',
+  'staticpages' => 'body{margin:30px;background:#000; text-align:center; color:#ccc; font:25px/1.2 serif; a{color:inherit;}}',
   'text' => 'color:#ccc;font:19px serif; line-height:1.1;',
   'small' => 'color:#666;font:16px serif',
   'label' => 'color:#999;font:13px serif;text-align:center',

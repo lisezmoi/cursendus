@@ -1,6 +1,7 @@
 <?php
 function pageStart(): void {
-  echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Cursendus</title><body bgcolor="#000" text="#ccc" link="#ACAC63" vlink="#ACAC63" style="font-family:serif;text-align:center">';
+  echo '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Cursendus</title><body>';
+  echo css('staticpages', '', true);
 }
 
 function checkAdmin(array $config): bool {
@@ -18,6 +19,7 @@ function homePage(string $message = ''): void {
   echo '<p>' . escape($message) . '<p>Sorcerer duels, played by email.<form method="post"><input type="hidden" name="new" value="1">'
     . '<input type="email" name="e1" placeholder="Amthyst email" required> <input type="email" name="e2" placeholder="Dr. Black email" required> '
     . '<input type="password" name="adm" placeholder="admin password" required> <button>New game</button></form>';
+    echo "<p>If you want to open a game, <a href='mailto:raphaelbastide@pm.me'>Drop me an email</a> to get the password!</p>";
 }
 
 function gamePage(string $id, string $token): void {

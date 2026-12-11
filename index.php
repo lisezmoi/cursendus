@@ -4,6 +4,9 @@ foreach (['config', 'styles', 'lib/storage', 'lib/game', 'lib/parser', 'lib/mail
   require_once __DIR__ . '/' . $file . '.php';
 }
 
+if (PHP_SAPI != 'cli') {
+  echo css('staticpages', '', true);
+}
 if (PHP_SAPI === 'cli') {
   $count = pollInbox();
   echo $count === false ? "failed, see data/log.php\n" : "$count unread mail(s) processed\n";

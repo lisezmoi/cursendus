@@ -268,8 +268,12 @@ function mailHtml(array $game, int $viewer, string $note = ''): string {
   return $html.'</td></tr></table></td></tr></table></body></html>';
 }
 
-function css(string $name, string $extra = ''): string {
-  return ' style="'.STYLES[$name].($extra !== '' ? ';'.$extra : '').'"';
+function css(string $name, string $extra = '', bool $raw=false): string {
+  if ($raw) {
+    return ' <style>'.STYLES[$name].'</style>';
+  }else{
+    return ' style="'.STYLES[$name].($extra !== '' ? ';'.$extra : '').'"';
+  }
 }
 
 function assetUrl(string $file): string {
